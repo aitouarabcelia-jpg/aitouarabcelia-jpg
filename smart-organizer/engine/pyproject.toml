@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-organizer-engine"
+version = "0.1.0"
+description = "Moteur local de Smart Organizer : indexation, analyse et organisation de fichiers"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+media = ["Pillow>=10"]
+dev = ["pytest>=8", "Pillow>=10"]
+
+[project.scripts]
+smart-organizer = "smart_organizer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["smart_organizer*"]
+
+[tool.setuptools.package-data]
+"smart_organizer.db.migrations" = ["*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
